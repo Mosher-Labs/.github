@@ -11,7 +11,7 @@
 #       permissions:
 #         contents: read
 #       with:
-#         terraform_versions: '["1.15.8", "1.16.4"]'
+#         terraform_versions: '["1.15.8", "1.17.2"]'
 #         test_directories: '["modules/datadog"]'  # optional
 #
 # The required status checks are then
@@ -21,7 +21,7 @@ on:
     inputs:
       terraform_versions:
         description: >-
-          JSON list of Terraform versions to test, e.g. '["1.15.8", "1.16.4"]'.
+          JSON list of Terraform versions to test, e.g. '["1.15.8", "1.17.2"]'.
           Usually the oldest version the module's required_version allows and
           the newest in use.
         required: true
