@@ -14,8 +14,9 @@
 #         terraform_versions: '["1.15.8", "1.17.2"]'
 #         test_directories: '["modules/datadog"]'  # optional
 #
-# The required status checks are then
-# "terraform / validate and test (<version>)".
+# Require "terraform / tests passed" as the status check. It reports the
+# result of every version in the matrix, and its name doesn't change when
+# terraform_versions does.
 on:
   workflow_call:
     inputs:
@@ -46,7 +47,6 @@ permissions:
 
 jobs:
   test:
-    # Keep this name stable: callers use it in required status checks.
     name: validate and test (${{ matrix.terraform }})
     runs-on: ubuntu-latest
     strategy:
@@ -100,3 +100,19 @@ jobs:
             terraform -chdir="$dir" test
             echo "::endgroup::"
           done
+
+  # The required status check. A check named after a version (e.g.
+  # "validate and test (1.16.4)") never reports once that version leaves the
+  # matrix, which blocks every PR that bumps it.
+  tests:
+    name: tests passed
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check every version passed
+        env:
+          RESULT: ${{ needs.test.result }}
+        run: |
+          echo "validate and test: $RESULT"
+          [ "$RESULT" = success ]
