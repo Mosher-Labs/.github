@@ -11,7 +11,7 @@
 #       permissions:
 #         contents: read
 #       with:
-#         terraform_versions: '["1.15.8", "1.17.2"]'
+#         terraform_versions: '["1.15.8", "1.17.3"]'
 #         test_directories: '["modules/datadog"]'  # optional
 #
 # Require "terraform / tests passed" as the status check. It reports the
